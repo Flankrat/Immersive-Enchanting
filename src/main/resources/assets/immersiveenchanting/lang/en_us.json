@@ -23,7 +23,7 @@
   "immersiveenchanting.config.chiseled_bookshelf_power": "Chiseled Bookshelf Power",
 
   "immersiveenchanting.tooltip.desc.replicate": "Make a copy of this Tome of Knowledge.",
-  "immersiveenchanting.tooltip.desc.transmute": "Change the enchantment for this Tome of Knowledge.",
+  "immersiveenchanting.tooltip.desc.transmute": "Reroll this Tome of Knowledge into a random enchantment. You won't know which one until it's done.",
   "immersiveenchanting.tooltip.desc.transmute_hint": "You must first add an Tome of Knowledge of the same enchantment to the bookshelf.",
   "immersiveenchanting.tooltip.desc.not_transmutable": "Replicated books cannot be transmuted!",
 
@@ -37,6 +37,11 @@
   "immersiveenchanting.tooltip.title.unavailable_enchantment": "???",
   "immersiveenchanting.tooltip.title.replicate": "Replicate",
   "immersiveenchanting.tooltip.title.transmute": "Transmute",
+  "immersiveenchanting.jei.transmute.title": "Tome Transmutation",
+  "immersiveenchanting.jei.transmute.random": "Random Enchantment",
+  "immersiveenchanting.jei.transmute.random_desc": "Rerolled at the enchanting table. You won't know which enchantment until it's done.",
+  "immersiveenchanting.jei.transmute.cost": "Cost: %s Levels",
+  "immersiveenchanting.jei.transmute.input_desc": "A Tome of the same enchantment must be in a nearby bookshelf.",
 
   "immersiveenchanting.action_bar.transmute_success": "Transmuted to %s",
 

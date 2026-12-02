@@ -1,5 +1,6 @@
 package me.alfie.immersiveenchanting.util;
 
+import me.alfie.immersiveenchanting.config.ServerConfig;
 import me.alfie.immersiveenchanting.alfinolib.util.ResourceId;
 import me.alfie.immersiveenchanting.alfinolib.util.codec.ItemCost;
 import net.minecraft.core.RegistryAccess;
@@ -63,6 +64,8 @@ public class CostHelper {
     }
 
     public static boolean canTransmute(EnchantingTableMenu menu, Holder<Enchantment> oldEnchantment, Player player) {
+        // fork: config switch, checked server-side so a modified client can't transmute anyway
+        if(!ServerConfig.isTransmutationAllowed()) return false;
         if(!CostRegistry.server().isRegistered(CostRegistry.TRANSMUTE)) return false;
         if(!CostRegistry.server().get(CostRegistry.TRANSMUTE).enabled()) return false;
         if(!isEnchantmentAvailableInBookshelves(oldEnchantment, menu, player)) return false;
