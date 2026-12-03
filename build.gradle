@@ -99,6 +99,9 @@ dependencies {
     //Set to implementation instead of compileOnly in Dev environment.
     //implementation fg.deobf("curse.maven:domestication-innovation-591149:4911955")
     //implementation fg.deobf("curse.maven:citadel-331936:7476570")
+    // fork: JEI API for the Tome Transmutation category (JEI stays optional at runtime)
+    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"))
+    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"))
     // fork: AlfinoLib 1.2.0 is built in (src/main/java/me/alfie/immersiveenchanting/alfinolib), no dependency needed
 }
 

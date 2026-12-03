@@ -1,5 +1,6 @@
 package me.alfie.immersiveenchanting.gui.tab.enchanting.node;
 
+import me.alfie.immersiveenchanting.config.ServerConfig;
 import me.alfie.immersiveenchanting.alfinolib.datapacks.client.ClientDatapackManager;
 import me.alfie.immersiveenchanting.alfinolib.util.ResourceId;
 import me.alfie.immersiveenchanting.ImmersiveEnchanting;
@@ -263,6 +264,9 @@ public class BranchFactory {
     }
 
     private static void buildTransmuteBranch(BuildBranchesEvent event) {
+        // fork: server config (synced to the client) can hide the transmute branch
+        if(!ServerConfig.isTransmutationAllowed()) return;
+
         NodeState state = event.getCanvas().screen().getMenu().isEnchantmentAvailable(EnchantmentUtil.getStoredEnchantment(event.getStack(), event.getCanvas().screen().registryAccess())) ?
                 NodeState.UNOBTAINED : NodeState.LOCKED;
         if(EnchantmentUtil.isReplicated(event.getStack())) state = NodeState.ALERT;

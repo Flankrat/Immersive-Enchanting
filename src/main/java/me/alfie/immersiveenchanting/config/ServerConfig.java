@@ -23,6 +23,9 @@ public class ServerConfig {
 
     public final ForgeConfigSpec.ConfigValue<Boolean> ALLOW_ENCHANTMENT_REMOVAL;
 
+    // fork: lets a pack turn off rerolling (transmuting) a Tome of Knowledge
+    public final ForgeConfigSpec.ConfigValue<Boolean> ALLOW_TRANSMUTATION;
+
     public final ForgeConfigSpec.ConfigValue<Boolean> OBFUSCATE_LOCKED_ENCHANTMENTS;
 
     public final ForgeConfigSpec.ConfigValue<Boolean> DISABLE_ENCHANTED_BOOK_TRADES;
@@ -83,6 +86,11 @@ public class ServerConfig {
                 .translation("immersiveenchanting.config.allow_enchantment_removal")
                 .define("allowEnchantmentRemoval", true);
 
+        ALLOW_TRANSMUTATION = builder
+                .comment("Allow Tomes of Knowledge to be transmuted (rerolled into a random other enchantment) in the enchanting table. The cost is set in enchantment_costs/immersiveenchanting/transmute.json.")
+                .translation("immersiveenchanting.config.allow_transmute")
+                .define("allowTransmutation", true);
+
         OBFUSCATE_LOCKED_ENCHANTMENTS = builder
                 .comment("If enabled, enchantments that have not been found will be obfuscated in the enchanting table.")
                 .translation("immersiveenchanting.config.obfuscate_locked_enchantments")
@@ -133,6 +141,11 @@ public class ServerConfig {
 
     public static boolean isEnchantmentRemovalAllowed() {
         return ServerConfig.CONFIG.ALLOW_ENCHANTMENT_REMOVAL.get();
+    }
+
+    // fork: false hides the transmute branch and makes the server refuse transmute requests
+    public static boolean isTransmutationAllowed() {
+        return ServerConfig.CONFIG.ALLOW_TRANSMUTATION.get();
     }
 
     public static boolean isEnchantedBookLootMode(EnchantedBookLootMode mode) {
