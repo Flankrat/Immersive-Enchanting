@@ -22,6 +22,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public final class EnchantmentUtil {
 
@@ -31,6 +32,17 @@ public final class EnchantmentUtil {
         return access.lookupOrThrow(Registries.ENCHANTMENT)
                 .get(ResourceKey.create(Registries.ENCHANTMENT, id.mc()))
                 .orElseThrow();
+    }
+
+    /**
+     * fork: like toHolder, but empty instead of throwing when the enchantment isn't registered.
+     * For ids read from item NBT or data, which can name an enchantment that was since removed.
+     */
+    public static Optional<Holder<Enchantment>> findHolder(ResourceId id, RegistryAccess access) {
+        // map(h -> h) widens Holder.Reference to Holder
+        return access.lookupOrThrow(Registries.ENCHANTMENT)
+                .get(ResourceKey.create(Registries.ENCHANTMENT, id.mc()))
+                .map(holder -> holder);
     }
 
     public static Holder<Enchantment> toHolder(ResourceKey<Enchantment> enchantmentKey, RegistryAccess access) {
@@ -52,7 +64,8 @@ public final class EnchantmentUtil {
     public static List<Holder<Enchantment>> toHolders(List<ResourceKey<Enchantment>> enchantmentKeys, RegistryAccess registryAccess) {
         List<Holder<Enchantment>> result = new ArrayList<>(enchantmentKeys.size());
         for(ResourceKey<Enchantment> enchantmentKey : enchantmentKeys) {
-            result.add(toHolder(ResourceId.parse(enchantmentKey.location().toString()), registryAccess));
+            // fork: skip enchantments that aren't registered instead of crashing
+            findHolder(ResourceId.parse(enchantmentKey.location().toString()), registryAccess).ifPresent(result::add);
         }
         return result;
     }
@@ -75,7 +88,9 @@ public final class EnchantmentUtil {
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("id"));
         if(id == null) return null;
 
-        return toHolder(ResourceId.parse(id.toString()), registryAccess);
+        // fork: a book can hold an enchantment that is no longer registered (removed or renamed since the book
+        // was made); treat it like a blank book instead of throwing, which crashed the client on its tooltip
+        return findHolder(ResourceId.parse(id.toString()), registryAccess).orElse(null);
     }
 
     /**
