@@ -16,7 +16,7 @@
   "immersiveenchanting.tooltip.desc.enchanting_fuel": "Fuel: ",
   "immersiveenchanting.tooltip.desc.xp_levels": "Levels: ",
   "immersiveenchanting.tooltip.desc.equipped": "Equipped.",
-  "immersiveenchanting.tooltip.desc.unavailable_enchantment": "Needs its Tome of Knowledge on a nearby shelf",
+  "immersiveenchanting.tooltip.desc.unavailable_enchantment": "Needs its Tome of Knowledge in a nearby chiseled bookshelf",
   "immersiveenchanting.tooltip.desc.previous_tier": "Needs %s or higher on the item to upgrade",
   "immersiveenchanting.tooltip.desc.bookshelf_power": "Needs %s bookshelf power (has %s)",
   "immersiveenchanting.config.bookshelf_power_per_tier": "Bookshelf Power Per Tier",
@@ -24,7 +24,7 @@
 
   "immersiveenchanting.tooltip.desc.replicate": "Make a copy of this Tome of Knowledge.",
   "immersiveenchanting.tooltip.desc.transmute": "Reroll this Tome of Knowledge into a random enchantment. You won't know which one until it's done.",
-  "immersiveenchanting.tooltip.desc.transmute_hint": "You must first add an Tome of Knowledge of the same enchantment to the bookshelf.",
+  "immersiveenchanting.tooltip.desc.transmute_hint": "You must first put a Tome of Knowledge of the same enchantment in a nearby chiseled bookshelf.",
   "immersiveenchanting.tooltip.desc.not_transmutable": "Replicated books cannot be transmuted!",
 
   "immersiveenchanting.tooltip.desc.cost_load_error": "enchantment_costs/%s.json is missing or invalid!",
@@ -41,7 +41,7 @@
   "immersiveenchanting.jei.transmute.random": "Random Enchantment",
   "immersiveenchanting.jei.transmute.random_desc": "Rerolled at the enchanting table. You won't know which enchantment until it's done.",
   "immersiveenchanting.jei.transmute.cost": "Cost: %s Levels",
-  "immersiveenchanting.jei.transmute.input_desc": "A Tome of the same enchantment must be in a nearby bookshelf.",
+  "immersiveenchanting.jei.transmute.input_desc": "A Tome of the same enchantment must be in a nearby chiseled bookshelf.",
 
   "immersiveenchanting.action_bar.transmute_success": "Transmuted to %s",
 
