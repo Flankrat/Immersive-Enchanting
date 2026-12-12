@@ -53,9 +53,12 @@ public class CostHelper {
                 if(!TierUpgrades.compatibleAfterUpgrade(stackToEnchant, enchantmentHolder.value(), previous.value())) return false;
             }
             if(!isBook && !enchantmentHolder.get().canEnchant(stackToEnchant)) return false;
-        } else if(!isBook) {
+        } else {
+            // fork fix: books must also take the next level only. The screen only offers the next level, but the
+            // server used to skip this check for books, so a modified client could buy level V on a blank book and
+            // pay only level V's cost instead of every level up to it.
             if(!isEnchantmentNextLevel(stackToEnchant, enchantmentHolder, level)) return false;
-            if(!enchantmentHolder.get().canEnchant(stackToEnchant)) return false;
+            if(!isBook && !enchantmentHolder.get().canEnchant(stackToEnchant)) return false;
         }
 
         return tryConsumeValidCostAndFuel(
