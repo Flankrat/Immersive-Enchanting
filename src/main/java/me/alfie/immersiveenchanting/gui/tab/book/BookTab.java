@@ -133,9 +133,9 @@ public class BookTab {
         int x = screen.getGuiLeft() + 13;
         int y = screen.getGuiTop() + 6;
 
+        // the list is the same for every box, so filter it once per frame
+        applyFilters();
         for (int i = 0; i < MAX_BOXES_RENDERED; i++) {
-            applyFilters();
-
             if (scrollbar.scrollIndex+i < renderedEnchantments.size()) {
                 Holder<Enchantment> enchantmentHolder = renderedEnchantments.get(scrollbar.scrollIndex + i);
                 EnchantmentBox box = new EnchantmentBox(this, enchantmentHolder);

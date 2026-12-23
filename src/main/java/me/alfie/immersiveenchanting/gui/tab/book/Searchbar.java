@@ -3,8 +3,10 @@ package me.alfie.immersiveenchanting.gui.tab.book;
 import me.alfie.immersiveenchanting.alfinolib.gui.GuiGraphicsX;
 import me.alfie.immersiveenchanting.alfinolib.gui.util.GuiGraphicsApi;
 import me.alfie.immersiveenchanting.gui.core.Sprite;
+import me.alfie.immersiveenchanting.util.EnchantmentUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -32,7 +34,6 @@ public class Searchbar {
     BookTab bookTab;
 
     private final StringBuilder searchString = new StringBuilder();
-    private int caretPosition = 0;
     private long lastCaretTime = 0;
     private boolean caretVisible;
 
@@ -79,28 +80,24 @@ public class Searchbar {
     /**
      * Appends a character to the search string.
      *
-     * <p>Also advances the caret position and resets the scrollbar
-     * to ensure filtered results are visible from the top.</p>
+     * <p>Also resets the scrollbar to ensure filtered results are visible from the top.</p>
      *
      * @param codePoint Character to append
      */
     public void addCharToSearch(char codePoint) {
         searchString.append(codePoint);
-        caretPosition++;
         bookTab.scrollbar().resetScrollIndex();
     }
 
     /**
      * Removes the last character from the search string.
      *
-     * <p>Safely handles empty strings and ensures the caret position
-     * does not become negative. Also resets the scrollbar.</p>
+     * <p>Does nothing when the string is empty. Also resets the scrollbar.</p>
      */
     public void removeCharFromSearch() {
         if(!searchString.isEmpty()) {
-            searchString.deleteCharAt(caretPosition-1);
-            caretPosition--;
-            if(caretPosition < 0) caretPosition = 0;
+            // a whole code point, so a rare character made of two chars isn't cut in half
+            searchString.setLength(searchString.offsetByCodePoints(searchString.length(), -1));
             bookTab.scrollbar().resetScrollIndex();
         }
     }
@@ -108,19 +105,22 @@ public class Searchbar {
     /**
      * Filters the {@link BookTab}'s rendered enchantments based on the current search string.
      *
-     * <p>Any enchantment whose name does not contain the search string
-     * (case-insensitive) is removed from the rendered list.</p>
+     * <p>Any enchantment whose translated name and id both don't contain the search string
+     * (see {@link EnchantmentSearch}) is removed from the rendered list.</p>
      *
      * <p>This method mutates the list returned by
      * {@link BookTab#getRenderedEnchantments()}.</p>
      */
     protected void checkSearch() {
+        if (searchString.isEmpty()) return;
         List<Holder<Enchantment>> toRemove = new ArrayList<>();
 
         for (Holder<Enchantment> enchantmentHolder : bookTab.getRenderedEnchantments()) {
-            String enchantmentName = enchantmentHolder.value().getDescriptionId();
+            // the name shown in the list, not the translation key
+            String enchantmentName = Language.getInstance().getOrDefault(enchantmentHolder.value().getDescriptionId());
+            String enchantmentId = EnchantmentUtil.toId(enchantmentHolder).toString();
 
-            if (!enchantmentName.toLowerCase().contains(searchString.toString().toLowerCase())) {
+            if (!EnchantmentSearch.matches(searchString.toString(), enchantmentName, enchantmentId)) {
                 toRemove.add(enchantmentHolder);
             }
         }
